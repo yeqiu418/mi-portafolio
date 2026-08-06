@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Vincula el archivo CSS -->
+     <link rel="stylesheet" href="style.css">
+     <!-- FontAwesome para los iconos sociales (lo necesitaremos) -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+      
+    <title>Document</title>
+</head>
+<body>
+    <!-- 1. HEADER (Nav y Logo) -->
+     <header class="header">
+        <div class="container">
+            <div class="logo">Tulogo</div>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#portafolio">Portafolio</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="#" class="btn-cv"><i class="fas fa-download"></i>Download CV</a>
+        </div>
+     </header>
+
+     <!-- 2. HERO SECTION (Presentacion Principal) -->
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span>HOLA, SOY</span>
+                <h1>Tu Nombre</h1>
+                <p>Desarrollador Web Full Stack</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Reemplaza esto con tu foto real en assent/ -->
+                 <img src="assets/perfil.jpg" alt="Tu Foto de Perfil">
+                 <!-- Aqui iria el efecto grafico morado del dise original -->
+                  <div class="graphic-element"></div>
+            </div>
+        </div>
+      </section>
+
+      <!-- 3. ABOUT SECTION (Sobre Mi) -->
+       <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <span>QUIEN SOY</span>
+                <h2>Sobre Mi Curriculum</h2>
+            </div>
+
+            <div class="about-grid">
+                <!-- Info Personal -->
+                 <div class="about-info">
+                    <ul>
+                        <li><strong>Edad:</strong> 26</li>
+                        <li><strong>Residencia:</strong> Argentina</li>
+                        <li><strong>E-mail:</strong> yamilaramayo2020@gmail.com</li>
+                        <li><strong>Freelance:</strong> Disponibilidad</li>
+                    </ul>
+                 </div>
+                 <!-- Imagen/Video de grupo -->
+                  <div class="about-media">
+                    <img src="https://via.placeholder.com/500x300" alt="Trabajo en equipo">
+                  </div>
+            </div>
+
+            <!-- Habilidades (Skill) AHORA DENTRO DEL CONTAINER -->
+             <div class="skill-grid">
+                <div class="skill-card">
+                    <h3>HTML/CSS</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>React</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 75%;"></div></div>
+                </div>
+                <div class="skill-card">
+                    <h3>Node.js</h3>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 70%;"></div></div>
+                </div>
+            </div>
+        </div>
+       </section>
+</body>
+</html>
