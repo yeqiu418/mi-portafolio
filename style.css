@@ -80,6 +80,12 @@ ul {
     gap: 30px;
 }
 
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
 .nav a {
     color: #a0a5b5;
     font-size: 15px;
