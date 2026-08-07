@@ -239,6 +239,18 @@ ul {
     position: relative;
 }
 
+.typed-cursor {
+    color: #6c5ce7; /* Usamos el color morado de mi tema*/
+    font-weight: 200;
+    opacity: 1;
+    animation: typedjsBlink 0.7 infinite; /* Hace que parpadee */
+}
+
+/* Animacion de Parpadeo */
+@keyframes typedjsBlink {
+    50% { opacity: 0.0; }
+}
+
 /* --- CONTENEDOR TIPO PILDORA FLOTANTE --- */
 .social-icons {
     display: inline-flex;
