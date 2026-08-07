@@ -63,8 +63,20 @@ ul {
     letter-spacing: 1px;
 }
 
-.nav {
+/* Boton Hamburgesa (oculto en Computadora) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Contenedor que agrupa Menu + boton CV */
+.nav-wrapper {
     display: flex;
+    align-items: center;
     gap: 30px;
 }
 
@@ -74,6 +86,7 @@ ul {
     font-weight: 500;
     position: relative;
     padding: 5px 0;
+    transition: color 0.3s ease;
 }
 
 .nav a:hover {
@@ -88,7 +101,7 @@ ul {
     width: 0%;
     height: 2px;
     background-color: #6c5ce7;
-    transition: with 0.3s ease;
+    transition: width 0.3s ease; /* Se corrigio "with" por "width" */
 }
 
 .nav a:hover::after {
@@ -106,12 +119,45 @@ ul {
     font-size: 14px;
     font-weight: 600;
     background: rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
 }
 
 .btn-cv:hover {
     border-color: #6c5ce7;
     background-color: #6c5ce7;
     box-shadow: 0 0 15px rgba(108, 92, 231, 0.4);
+}
+
+/*==================================================
+    MOVILES (Desplegable Hamburgesa en Celular)
+====================================================*/
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Muestra la hamburgesa en celular */
+    }
+
+    .nav-wrapper {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #0c0e1a;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: none; /* Oculto por defecto */
+    }
+
+    .nav-wrapper.active {
+        display: flex; /* Se muestra al hacer clic */
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
 }
 
 /*===================================================
@@ -286,25 +332,3 @@ ul {
     border-radius: 10px;
 }
 
-/* ====================================================
-    5. RESPONSIVE (Moviles y Tablets)
-=======================================================*/
-@media (max-width: 768) {
-    .header .container {
-        flex-direction: column;
-        gap: 15px;
-    }
-    .nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    .hero-grid,
-    .about-grid {
-        grid-template-columns: 1fr; /* Pasa a 1 columna en pantalla chicas */
-        text-align: center;
-    }
-    .social-icons {
-        justify-content: center;
-    }
-}
