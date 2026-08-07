@@ -155,16 +155,15 @@ ul {
 
     /* --- ALINEACION EN LISTA VERTICAL --- */
     .nav {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        align-items: center;
-        width: 100%;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 18px !important;
+        align-items: center !important;
+        width: 100% !important;
     }
 
     .nav a {
-        font-size: 16px;
-        display: block;
+        font-size: 16px !important;
         text-align: center;
     }
 }
