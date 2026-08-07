@@ -1,6 +1,6 @@
 const menuToggle = document.getElementById('menu-toggle');
 const navWrapper = document.getElementById('nav-wrapper');
-const navLinks = document.getElementById('.nav a, .btn-cv');
+const navLinks = document.querySelectorAll('.nav a, .btn-cv');
 
 // Abrir / Cerrar menu al presionar la hamburgesa
 menuToggle.addEventListener('click', () => {
@@ -19,37 +19,71 @@ menuToggle.addEventListener('click', () => {
 // Cerrar el menu al hacer clic en cualquier opcion
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        const icon = menuToggle.querySelector('i');
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
+        if (navWrapper) {
+            navWrapper.classList.remove('active');
+        }
+
+        const icon = menuToggle ? menuToggle.querySelector('i') : null;
+        if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
     });
 });
 
 /* =====================================================
-    ANIMACION DE ESCRITURA (Typed.js)
+    EFECTO MAQUINA DE ESCRIBIR EN VANILLA JS
 =======================================================*/
 document.addEventListener('DOMContentLoaded', function() {
-    // Verificamos que el elemento exita para evitar errores
-    if (document.getElementById('typed-text')) {
+  console.log("El script de animacion inicio correctamente");
+  const textElement = document.getElementById('typed-text');
+  if (!textElement) {
+     console.error("No se ecnontro el elemento con id='typed-text' en el html");
+     return;
 
-        // Configuracion de la animacion
-        const options = {
-            String: [
-                'Yamil Aramayo', // Escribe tu nombre aqui
-                'Desarrollador Web', // Puedes agregar mas frases
-                'Freelancer'
-            ],
-            typeSpeed: 60, // Velocidad al escribir (en milisegundo por letra)
-            backSpeed: 40, // Velocidad al borrar (si hay mas de una frase)
-            backDelay: 2000, // Tiempo de esperar antes de borrar y pasar a la siguiente frase
-            startDelay: 500, // Tiempo de espera antes de empezar la animacion
-            loop: true, // Quieres que se repita infinitamente? (true/false)
-            showCursor: true, // Muestra el cursor parpadenate
-            cursorChar:'|' // Caracter que se usa como cursor
-        };
+     textElement.style.fontSize = "3.5rem";
+     textElement.style.fontWeight = "bold";
+  }
 
-        // Inicializamos la animacion en el elemento con ID 'typed-text'
-        new Typed('#typed-text', options);
+    // Las frases que quieres mostrar
+    const phrases = [
+        'Yamil Aramayo',
+        'Desarrollador Web',
+        'Full Stack Developer'
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeEffect() {
+        const currentPhrase = phrases[phraseIndex];
+
+        if (isDeleting) {
+            // Borra una letra
+            textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            // Escribe una letra
+            textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        // Tiempo de velocidad (en milisegundo)
+        let typeSpeed = isDeleting ? 40 : 80;
+
+        // Evaluacion del estado de la frase
+        if (!isDeleting && charIndex === currentPhrase.length) {
+            typeSpeed = 2000; // Pausa con la frase completa
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            typeSpeed = 500; // Pausa antes de empezar la nueva frase
+        }
+
+        setTimeout(typeEffect, typeSpeed);
     }
+
+    // Inicia el efecto
+    typeEffect();
 });

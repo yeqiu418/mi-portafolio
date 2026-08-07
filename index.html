@@ -40,9 +40,11 @@
       <section id="home" class="hero">
         <div class="container hero-grid">
             <div class="hero-text">
-                <span>HOLA, SOY</span>
-                <!-- Reemplazamos "tu Nombre" por la etiqueta con el id="typed-text" -->
-                 <h1 class="hero-title"><span id="typed-text"></span>Yamil Aramayo</h1>
+                <span class="subtitle">HOLA, SOY</span>
+                <!-- Se agregaron el span custom-cursor al lado de typed-text -->
+                 <h1 class="hero-title">
+                    <span id="typed-text"></span><span class="custom-cursor">|</span>
+                 </h1>
                 <p>Desarrollador Web Full Stack</p>
                 <div class="social-icons">
                     <a href="#"><i class="fab fa-facebook"></i></a>
@@ -118,10 +120,7 @@
             </div>
         </div>
        </section>
-    <!-- Libreria Typed.js para el efecto de escritura (PRIMERO)-->
-     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-     
-     <!-- Mi propio script (SEGUNDO) -->
+      <!-- Mi propio script (SEGUNDO) -->
     <script src="script.js"></script>
 </body>
 </html>
