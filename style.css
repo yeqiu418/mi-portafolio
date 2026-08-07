@@ -108,6 +108,23 @@ ul {
     width: 100%;
 }
 
+/* --- REGLA NUEVAS AGREGADAS --- */
+.nav a.private-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav a.private-link i {
+    font-size: 13px;
+    color: #6c5ce7;
+    transition: transform 0.3s ease;
+}
+
+.nav a.private-link:hover i {
+    transform: scale(1.2);
+}
+
 .btn-cv {
     display: inline-flex;
     align-items: center;
