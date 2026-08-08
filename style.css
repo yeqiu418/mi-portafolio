@@ -246,7 +246,7 @@ ul {
     display: flex;
     align-items: center;
 }
-#type-text, .custom-cursor {
+#typed-text, .custom-cursor {
     font-size: 3.5rem !important;
     display: inline-block;
 }
@@ -257,6 +257,58 @@ ul {
     animation: blinkCursor 0.7s infinite; /* Hace que parpadee */
 }
 
+/*=====================================================
+    RESPONSIVE: PANTALLA CHICA (Celular y Tablets)
+=======================================================*/
+/* Tablet y celular grandes (hasta 768px) */
+@media (max-width: 768px) {
+    .hero {
+        padding: 40px 0; /* Reducimos el espacio verical */
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr; /* Cambiamos a 1 sola columna */
+        gap: 30px;
+        text-align: center;
+    }
+
+    /* Invertimos el orden si queres que la foto aparezca arriba o abajo */
+    .hero-text {
+        order: 1; /* El texto va primero*/
+    }
+
+    .hero-image {
+        order: 2; /* La imagen de abajo */
+    }
+
+    .hero-title,
+    #typed-text,
+    .custom-cursor {
+        font-size: 2.2rem !important; /* Ajusta para que el nombre quepa entero*/
+        justify-content: center;
+    }
+
+    .hero-text p {
+        font-size: 16px; /* Subtitulo un poco mas chico */
+    }
+
+    .hero-image img {
+        max-width: 280px; /* Reducimos la imagen en celulares */
+    }
+}
+
+/* Celulares peques (480px) */
+@media (max-width: 480px) {
+    .hero-title,
+    #typed-text,
+    .custom-cursor {
+        font-size: 1.8rem !important; /* Ajuste aun mas compacto */
+    }
+
+    .hero-image img {
+        max-width: 220px;
+    }
+}
 /* Animacion de Parpadeo */
 @keyframes blinkCursor {
     0%, 100% { opacity: 1; }
