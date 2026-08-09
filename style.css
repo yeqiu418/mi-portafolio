@@ -62,53 +62,67 @@ ul {
 
 /* 1. Contenedor principal (El enlace) */
 .logo-container {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
-    /* Controla el tamano del logo aqui */
-    width: 90px;
-    height: 40px;
-    /* Transicion suave para el efecto hover general */
+    width: 80px; /* Se ajusta el ancho segun el espacio del nav */
+    height: 38px;
     background: transparent;
+    transition: transform 0.3s ease;
 }
 
 /* 2. El grafico SVG en si */
-.neon-code-logo {
+/* .neon-code-logo {
     width: 100%;
     height: 100%;
     background: transparent;
-}
+} */
 
-/* 3. Estilo compatidos para las lineas del logo '</>' */
+/* 3. Estilo compatidos para las lineas del logo '</>' 
 .code-bracket,
 .code-slash {
-    /* El colo base del trazo (un violeta suave) */
+    El colo base del trazo (un violeta suave) 
     stroke: #8e74e8;
-    stroke-width: 3; /* Grosor de la linea neon */
-    stroke-linecap: round; /* Bordes redondeados para simular tubos */
+    stroke-width: 3;  Grosor de la linea neon 
+    stroke-linecap: round;  Bordes redondeados para simular tubos 
     stroke-linejoin: round;
-    fill: none; /* Sin relleno de fondo */
+    fill: none;  Sin relleno de fondo 
 
-    /* DEFINICION DEL EFECTO NEON (Glow) */
-    /* Usamos filter: drop-shadow() e lugar de box-shadow
-    porque el drop-shadow bordea la forma exacta de la linea SVG */
+     DEFINICION DEL EFECTO NEON (Glow) 
+     Usamos filter: drop-shadow() e lugar de box-shadow
+    porque el drop-shadow bordea la forma exacta de la linea SVG 
     filter: 
     drop-shadow(0 0 1px #fff)
     drop-shadow(0 0 4px #6c5ce7)
     drop-shadow(0 0 10px #6c5ce7)
     drop-shadow(0 0 20px rgba(108, 92, 231, 0.5));
 
-    /* Transicion para el efecto hover */
+     Transicion para el efecto hover 
     transition: filter 0.3s ease, stroke 0.3s ease;
-}
+} */
+ .code-bracket,
+ .code-slash {
+    stroke: #6c5ce7; /* Morado de mi tema */
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    filter: none; /* Eliminamos cualquier sombra o resplandor */
+    transition: stroke 0.3s ease;
+ }
 
 /* 4. Intensifica el brillo al pasar el mouse sobre el logo */
 .logo-container:hover .code-bracket,
 .logo-container:hover .code-slash {
     stroke: #ffffff; /* El centro del neon se vuelve mas blanco */
-    filter: drop-shadow(0 0 2px #fff)
+    /*filter: drop-shadow(0 0 2px #fff)
     drop-shadow(0 0 8px #6c5ce7)
     drop-shadow(0 0 25px #6c5ce7)
-    drop-shadow(0 0 35px #8c7ae6);
+    drop-shadow(0 0 35px #8c7ae6); */
+}
+
+.logo-container:hover {
+    transform: translateY(-2px);
 }
 
 
