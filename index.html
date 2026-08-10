@@ -7,7 +7,6 @@
      <link rel="stylesheet" href="style.css">
      <!-- FontAwesome para los iconos sociales (lo necesitaremos) -->
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-      <link rel="stylesheet" href="about-me/about.css">
     <title>Document</title>
 </head>
 <body>
@@ -76,22 +75,20 @@
                 <span>QUIEN SOY</span>
                 <h2>Sobre Mi Curriculum</h2>
             </div>
+        </div> 
 
-            <div class="about-grid">
-                <!-- Info Personal -->
-                 <div class="about-info">
-                    <ul>
-                        <li><strong>Edad:</strong> 26</li>
-                        <li><strong>Residencia:</strong> Argentina</li>
-                        <li><strong>E-mail:</strong> yamilaramayo2020@gmail.com</li>
-                        <li><strong>Freelance:</strong> Disponibilidad</li>
-                    </ul>
-                 </div>
-                 <!-- Imagen/Video de grupo -->
-                  <div class="about-media">
-                    <img src="https://via.placeholder.com/500x300" alt="Trabajo en equipo">
-                  </div>
-            </div>
+        <div class="about-grid">
+            <!-- Info Personal -->
+             <div class="about-info">
+                <ul id="aboutInfoList">
+                    <!-- Se cargara desde JS -->
+                </ul>
+             </div>
+             <!-- Imagen/Video de grupo -->
+              <div class="about-media" id="aboutMedia">
+                <!-- Se cargara desde JS -->
+              </div>
+        </div>
 
             <!-- Habilidades (Skill) AHORA DENTRO DEL CONTAINER -->
              <div class="skill-grid">
@@ -128,7 +125,22 @@
             </div>
         </div>
        </section>
-       <div class="modal-overlay" id="modalAboutMe"></div>
+
+       <!-- VENTANA FLOTANTE (MODAL) -->
+       <div class="modal-overlay" id="modalAboutMe">
+        <div class="modal-card">
+            <button class="modal-close" id="btnCloseModal" aria-label="Cerrar modal">&times;</button>
+            <div class="modal-badge">SOBRE MI</div>
+            <h2>Hola, soy Yamil</h2>
+            <p class="modal-description">
+                Desarrollador Web Full Stack enfocado en crear experiencia dinamica, codigo limpio y solucion logicas eficientes.
+            </p>
+            <div class="modal-actions">
+                <a href="#contact" class="btn-link" id="btnGoToContact">Contactame</a>
+                <a href="#" class="btn-download">Descargar CV <i class="fas fa-download"></i></a>
+            </div>
+        </div>
+       </div>
       <!-- Mi propio script (SEGUNDO) -->
     <script src="script.js"></script>
 </body>

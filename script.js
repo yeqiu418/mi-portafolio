@@ -87,3 +87,66 @@ document.addEventListener('DOMContentLoaded', function() {
     // Inicia el efecto
     typeEffect();
 });
+
+// --- LÓGICA DEL MODAL ---
+const navAbout = document.getElementById('navAbout');
+const modalOverlay = document.getElementById('modalAboutMe');
+const btnClose = document.getElementById('btnCloseModal');
+const btnContact = document.getElementById('btnGoToContact');
+
+// Abrir modal
+if (navAbout && modalOverlay) {
+    navAbout.addEventListener('click', (e) => {
+        e.preventDefault();
+        modalOverlay.classList.add('active');
+    });
+}
+
+// Cerrar modal
+const closeModal = () => {
+    if (modalOverlay) modalOverlay.classList.remove('active');
+};
+
+if (btnClose) btnClose.addEventListener('click', closeModal);
+if (btnContact) btnContact.addEventListener('click', closeModal);
+
+// Cerrar al hacer clic en el fondo oscuro
+if (modalOverlay) {
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+}
+
+// Cerrar al presionar la tecla Escape
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('data.json')
+    .then(response => response.json())
+    .then(data => renderAboutSection(data.about))
+    .catch(error => console.error('Error al cargar el JSON', error));
+});
+
+function renderAboutSection(aboutData) {
+    const infoList = document.getElementById('aboutInfoList');
+    const mediaContainer = document.getElementById('aboutMedia');
+
+    // 1. Inyectar lista de informacion personal
+    const { edad, residencia, email, freelance } = aboutData.info;
+    infoList.innerHTML = `
+        <li><strong>Edad:</strong> ${edad}</li>
+        <li><strong>Residencia:</strong> ${residencia}</li>
+        <li><strong>E-mail:</strong> ${email}</li>
+        <li><strong>Freelance:</strong> ${freelance}</li>
+    `;
+
+    // 2. Inyectar imagen/media
+    const { src, alt } = aboutData.media;
+    mediaContainer.innerHTML = `
+        <img src="${src}" alt="${alt}">
+    `;
+}
