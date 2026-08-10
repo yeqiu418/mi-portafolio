@@ -658,3 +658,44 @@ ul {
     border-color: #6c5ce7;
     background-color: rgba(108, 92, 231, 0.1);
 }
+
+/*======================================================
+    RESPONSIVO: TABLETS Y CELULARES
+========================================================*/
+/* 1. TABLETS (Pantalla menores a 992px) */
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr; /* Pasa a 1 sola columna */
+        gap: 35px;
+        max-width: 600px; /* Centra el contenido */
+    }
+
+    .about-media {
+        max-width: 350px;
+        height: 360px;
+    }
+}
+
+/* 2. CELULARES (Pantalla menores a 576px) */
+@media (max-width: 576px) {
+    .about {
+        padding: 40px 15px; /* Reduce espacios externos */
+    }
+
+    .about-info li {
+        padding: 12px 16px; /* Disminuye el relleno en tarjetas */
+        font-size: 14px; /* Ajusta el texto */
+    }
+
+    .about-media {
+        width: 100%;
+        max-width: 280px; /* Tamano ideal de foto para celular */
+        height: 320px;
+    }
+
+    /* Si usas la vetana flotante (Modal) */
+    .modal-card {
+        width: 95%;
+        padding: 20px;
+    }
+}
