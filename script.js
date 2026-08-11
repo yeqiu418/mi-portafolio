@@ -133,7 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function renderAboutSection(aboutData) {
     const infoList = document.getElementById('aboutInfoList');
-    const mediaContainer = document.getElementById('aboutMedia');
 
     // 1. Inyectar lista de informacion personal
     const { edad, residencia, email, freelance } = aboutData.info;
@@ -145,8 +144,26 @@ function renderAboutSection(aboutData) {
     `;
 
     // 2. Inyectar imagen/media
-    const { src, alt } = aboutData.media;
-    mediaContainer.innerHTML = `
-        <img src="${src}" alt="${alt}">
-    `;
+    // const { src, alt } = aboutData.media;
+    // mediaContainer.innerHTML = `
+       // <img src="${src}" alt="${alt}">
+    // `;
 }
+
+// ESTA PARTE VA LO RELACIONADO CON EL LOGO
+
+document.addEventListener('DOMContentLoaded', () => {
+    const yaLogo = document.getElementById('yaTechLogo');
+
+    if (yaLogo) {
+        yaLogo.addEventListener('click', () => {
+            const letterPath = yaLogo.querySelectorAll('.letter-path');
+
+            letterPath.forEach(path => {
+                path.style.animation = 'none';
+                path.offsetHeight; // Forzar reflow en el navegador
+                path.style.animation = 'drawStroke 1.8s ease-out forwards';
+            });
+        });
+    }
+});
