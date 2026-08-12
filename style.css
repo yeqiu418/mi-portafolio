@@ -422,71 +422,56 @@ ul {
     padding: 80px 0;
     background-color: #080a14;
 }
-
 .section-title span {
     color: #6c5ce7;
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 2px;
 }
-
 .section-title h2 {
     font-size: 32px;
     margin-top: 5px;
 }
 
-/* Cuadricula balanceda: Datos mas anchos */
+/* Cuadricula balanceada para datos y logo */
 .about-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 30px;
-    align-items: center; /* Aliniacion centrada para equilibrio visual */
+    align-items: center;
     max-width: 1000px;
     margin: 0 auto 60px auto;
 }
 
-/* Espaciado de los bloques de informacio */
+/* Espaciado de los bloques de informacion */
 .about-info ul {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
-
-.about-info li {
-    background-color: #141729;
-    padding: 16px 22px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
 .about-info li strong {
     color: #6c5ce7;
     margin-right: 12px;
 }
 
-/* Limita el tama del contenedor de la imagen */
-.about-media {
-    display: flex;
-    justify-content: center;
-    background-color: #141729;
-    border-radius: 16px;
-    padding: 40px;
-    border: 1px solid rgba(108, 92, 231, 0.2);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-/*====================================================
-    ANIMACION COMPLETA DEL LOGO YA EN INDEX
-=====================================================*/
-
-/* Contenedor principal del logo */
+/* Contenedor principal de la tarjeta del logo (UNIFICADO) */
 .about-media {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    background-color: #141729;
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid rgba(108, 92, 231, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
+/*======================================================
+    ANIMACION COMPLETA DEL LOGO YA EN INDEX
+========================================================*/
 .ya-tech-logo {
     width: 100%;
     max-width: 320px;
@@ -494,10 +479,10 @@ ul {
     display: block;
     cursor: pointer;
     transition: transform 0.4s ease, filter 0.4s ease;
-    /* Resplandor neon pulsante inicial */
     filter: drop-shadow(0 0 8px rgba(108, 92, 231, 0.6));
     animation: mainGlowPulse 3s infinite alternate ease-in-out;
 }
+
 /* 1. Respiracion / Pulso de luz neon */
 @keyframes mainGlowPulse {
     0% {
@@ -522,8 +507,7 @@ ul {
         stroke-dashoffset: 0;
     }
 }
-
-/* 3. Flujo continuo de energia por las lineas de circulos */
+/* 3. Flujo continuo de energia por las lineas de circuitos */
 .circuit-branch path {
     stroke-dasharray: 10, 6;
     animation: circuitFlow 1.8s linear infinite;
@@ -538,17 +522,18 @@ ul {
     }
 }
 
-/* 4. Parpadeo de los puntos y nodos (Simulados de paso de datos) */
-.circuit-nodes circle,
+/* 4. Parpadeo de los puntos y nodos (Corregidos transform-box) */
+.circuit-node circle,
 .inner-connectors circle {
+    transform-box: fill-box;
+    transform-origin: center;
     animation: nodeFlicker 1.5s infinite ease-in-out alternate;
 }
 
-.circuit-nodes circle:nth-child(even) {
+.circuit-node cirlce:nth-child(even) {
     animation-delay: 0.4s;
 }
-
-.circuit-nodes circle:nth-child(3n) {
+.circuit-node circle:nth-child(3n) {
     animation-delay: 0.8s;
 }
 
@@ -556,17 +541,60 @@ ul {
     0% {
         opacity: 0.3;
         transform: scale(0.85);
-        transform-origin: center;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.15);
     }
 }
 
-/* 5. Efecto al pasar el cursor (Hover) */
+/* 5. Efecto Hover en el logo */
 .ya-tech-logo:hover {
     transform: scale(1.08) rotate(-1.5deg);
-    filter: drop-shadow(0 0 16px rgba(108, 92, 231, 1))
+    filter: drop-shadow(0 0 16px rgba(108, 92, 231,1))
             drop-shadow(0 0 30px rgba(0, 210, 211, 1));
 }
 
+/*=======================================================
+    5. SECCION DE HABILIDADES (SKILLS) - AGREGADOS
+=========================================================*/
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.skill-card {
+    background-color: #141729;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card h3 {
+    font-size: 15px;
+    color: #ffffff;
+    margin: 0;
+}
+.skill-icon {
+    font-size: 32px;
+    color: #6c5ce7;
+    transition: color 0.3s ease;
+}
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 210, 211, 0.4);
+    box-shadow: 0 8px 20px rgba(0, 210, 211, 0.15);
+}
+.skill-card:hover .skill-icon {
+    color: #00d2d3;
+}
 /*=======================================================
     VENTANA FLOTANTE (MODAL)
 =========================================================*/
@@ -699,29 +727,43 @@ ul {
 }
 
 /*======================================================
-    RESPONSIVO: TABLETS Y CELULARES
+    6. RESPONSIVE / MEDIA QUERIES
 ========================================================*/
+
 /* 1. TABLETS (Pantalla menores a 992px) */
 @media (max-width: 992px) {
     .about-grid {
         grid-template-columns: 1fr; /* Pasa a 1 sola columna */
         gap: 35px;
-        max-width: 600px; /* Centra el contenido */
+        max-width: 600px; /* Ancho maximo en tablet */
+        margin: 0 auto 50px auto; /* CORRECION: Centra la cuadricula */
+    }
+    .skill-grid {
+        max-width: 700px;
     }
 }
 
 /* 2. CELULARES (Pantalla menores a 576px) */
 @media (max-width: 576px) {
     .about {
-        padding: 40px 15px; /* Reduce espacios externos */
+        padding: 50px 15px; /* Reduce espacios externos */
     }
-
     .about-info li {
-        padding: 12px 16px; /* Disminuye el relleno en tarjetas */
-        font-size: 14px; /* Ajusta el texto */
+        padding: 12px 16px; /* Disminuye el relleno en tarjetas de datos */
+        font-size: 14px; /* Ajusta el tama de texto*/
+    }
+    .about-media {
+        padding: 20px 10px; /* Reduce el relleno interno de la tarjeta del logo */
+    }
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr); /* Muestra los skill en 2 columnas en celulares */
+        gap: 12px;
+    }
+    .skill-card {
+        padding: 15px 10px;
     }
 
-    /* Si usas la vetana flotante (Modal) */
+    /* Si usas la ventana flotante (Modal) */
     .modal-card {
         width: 95%;
         padding: 20px;
