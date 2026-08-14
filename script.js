@@ -167,3 +167,60 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// 1. Cargar la informacion de contacto desde JSON
+function renderContactSection(data) {
+    if (!data.contacto) return;
+
+    const titleEl = document.getElementById('contactTitle');
+    const subEl = document.getElementById('contactSub');
+    const msgEl = document.getElementById('contactMessage');
+    const formEl = document.getElementById('contactForm');
+
+    if (titleEl) titleEl.textContent = data.contacto.titulo;
+    if (subEl) subEl.textContent =  data.contacto.subtitulo;
+    if (msgEl) msgEl.textContent = data.contacto.mensajeDisponible;
+
+    // Asigna la URL de Formspree desde el JSON
+    if (formEl && data.contacto.formspreeUrl) {
+        formEl.action = data.contacto.formspreeUrl;
+    }
+}
+
+// 2. Manejo del envio de Formulario con Fetch (AJAX)
+document.addEventListener('DOMContentLoaded', () => {
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault(); // Detiene la recarga de la pagina
+
+            const formData = new FormData(this);
+            formStatus.textContent = 'Enviando mensaje...';
+            formStatus.style.color = "#00d2d3"
+
+            try {
+                const response = await fetch(this.action, {
+                    method: this.method,
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    formStatus.textContent = "Mensaje enviado con exito! Me pondre en contacto pronto.";
+                    formStatus.style.color = "#00d2d3"
+                    contactForm.reset(); // Limpia los campos
+                } else {
+                    formStatus.textContent = "Error al enviar, Por favor verifica los datos."
+                    formStatus.style.color = "#ff4757";
+                }
+            } catch (error) {
+                formStatus.textContent = "Error de conexion. Intentalo de nuevo.";
+                formStatus.style.color = "#ff4757"
+            }
+        });
+    }
+});

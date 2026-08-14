@@ -198,6 +198,59 @@
             </div>
         </div>
        </div>
+
+       <section id="contact" class="contact-section">
+        <div class="container-contact">
+            <div class="section-title-ct">
+                <span>OFERTAS LABORALES</span>
+                <h2>Trabajemos Juntos</h2>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Mensaje enfocado solo a contratacion -->
+                 <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <h4 id="contactTitle">Cargando...</h4>
+                            <p id="contactSub">Cargando...</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <h4>Modalidad</h4>
+                            <p id="contactMessage">Cargando...</p>
+                        </div>
+                    </div>
+                 </div>
+
+                 <!-- Formulario de Mensaje -->
+                  <form id="contactForm" action="https://formspree.io/f/mljrljqv" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Nombre / Empresa" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Correo Electronico de Contacto" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Tipo de Propuesta (Ej: Proyecto Freelance, Vacante Junior)" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" rows="5" placeholder="Detalle de la propuesta laboral o proyecto..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <span>Enviar Propuesta</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                    <p id="formStatus" class="form-status"></p>
+                  </form>
+            </div>
+        </div>
+       </section>
+
       <!-- Mi propio script (SEGUNDO) -->
     <script src="script.js"></script>
 </body>

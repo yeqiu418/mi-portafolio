@@ -769,3 +769,121 @@ ul {
         padding: 20px;
     }
 }
+
+/*=====================================================
+    SECCION DE CONTACTO Y CONTRATACION
+=======================================================*/
+.contact-section {
+    padding: 80px;
+    background-color: #080a14;
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 40px auto 0 auto;
+}
+
+/* Tarjetas de Informacion de Propuesta */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.contact-card {
+    background-color: #141729;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: border-color 0.3s ease;
+}
+.contact-card:hover {
+    border-color: rgba(108, 92, 231, 0.3);
+}
+.contact-card i {
+    font-size: 22px;
+    color: #00d2d3;
+    background: rgba(0, 210, 211, 1);
+    padding: 14px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+.contact-card h4 {
+    margin: 0 0 8px 0;
+    color: #6c5ce7;
+    font-size: 16px;
+    font-weight: 600;
+}
+.contact-card p {
+    margin: 0;
+    color: #a0a5c0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Formulario */
+.contact-form {
+    background-color: #141729;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: #080a14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 10px rgba(108, 92, 231, 0.2);
+}
+
+/* Boton de Enviar Propuesta */
+.btn-submit {
+    background: linear-gradient(135deg, #6c5ce7, #00d2d3);
+    color: #ffffff;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 210, 211, 0.3);
+}
+.form-status {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Adaptabilidad Movil */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
