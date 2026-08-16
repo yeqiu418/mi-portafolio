@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// 1. Cargar la informacion de contacto desde JSON
+// 1. Cargar la informacion desde contact.json
 function renderContactSection(data) {
     if (!data.contacto) return;
 
@@ -178,27 +178,42 @@ function renderContactSection(data) {
     const formEl = document.getElementById('contactForm');
 
     if (titleEl) titleEl.textContent = data.contacto.titulo;
-    if (subEl) subEl.textContent =  data.contacto.subtitulo;
-    if (msgEl) msgEl.textContent = data.contacto.mensajeDisponible;
+    if (subEl) subEl.textContent = data.contacto.subtitulo;
+    if (msgEl) msgEl.textContent = data.contacto.mensajeDisponibilidad;
 
-    // Asigna la URL de Formspree desde el JSON
     if (formEl && data.contacto.formspreeUrl) {
         formEl.action = data.contacto.formspreeUrl;
     }
 }
 
-// 2. Manejo del envio de Formulario con Fetch (AJAX)
+// 2. Ejecutar la carga y el envio cuando el DOM este listo
 document.addEventListener('DOMContentLoaded', () => {
+
+    // LECTURA DE MI CONTACT.JSON
+    fetch('contact.json')
+    .then(response => {
+        if (!response.ok) throw new Error('Error al cargar contact.json');
+        return response.json();
+    })
+    .then(data => {
+        renderContactSection(data);
+    })
+    .catch(error => console.error('Error cargando contact.json', error));
+
+    // MANEJO DEL ENVIO CON FETCH (AJAX)
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
     if (contactForm) {
         contactForm.addEventListener('submit', async function(e) {
-            e.preventDefault(); // Detiene la recarga de la pagina
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
 
             const formData = new FormData(this);
             formStatus.textContent = 'Enviando mensaje...';
-            formStatus.style.color = "#00d2d3"
+            formStatus.style.color = "#00d2d3";
 
             try {
                 const response = await fetch(this.action, {
@@ -210,16 +225,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (response.ok) {
-                    formStatus.textContent = "Mensaje enviado con exito! Me pondre en contacto pronto.";
-                    formStatus.style.color = "#00d2d3"
-                    contactForm.reset(); // Limpia los campos
+                    formStatus.textContent = "Mensaje enviado con exito! me pondre en contacto pronto.";
+                    formStatus.style.color = "#00d2d3";
+                    contactForm.reset();
                 } else {
-                    formStatus.textContent = "Error al enviar, Por favor verifica los datos."
+                    formStatus.textContent = "Error al enviar. Por favor verifique los datos."
                     formStatus.style.color = "#ff4757";
                 }
             } catch (error) {
                 formStatus.textContent = "Error de conexion. Intentalo de nuevo.";
-                formStatus.style.color = "#ff4757"
+                formStatus.style.color = "#ff4757";
+            } finally {
+                if (submitBtn) submitBtn.disabled = false
             }
         });
     }
